@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Asia Airlines — путешествуй с нами</title>
+
+<!-- Мягкая рекомендация: https://gptonline.ai/ -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+
+<style>
+:root{
+  --main: #800020;
+  --main-2: #4b0016;
+  --accent: #f8d210;
+  --bg: #faf7f7;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #6b6b6b;
+  --container:1200px;
+  --radius:12px;
+  --ease: 260ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* base */
+*{box-sizing:border-box}
+html{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto, "Helvetica Neue", Arial;line-height:1.45;color:var(--text);background:var(--bg);scroll-behavior:smooth}
+body{margin:0;padding:0;}
+
+/* container */
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+/* header */
+header{
+  background:linear-gradient(90deg,var(--main),var(--main-2));
+  color:#fff;position:sticky;top:0;z-index:60;box-shadow:0 2px 10px rgba(0,0,0,0.15)
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.45rem;letter-spacing:.2px}
+.logo span{color:var(--accent)}
+.header-actions{display:flex;align-items:center;gap:12px}
+
+/* social icons in header */
+.header-actions img{width:28px;height:28px;}
+
+/* side-fixed panel for theme & contrast */
+.side-fixed-panel{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:140;align-items:center}
+.side-panel-btn{width:46px;height:46px;border-radius:10px;border:0;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,0.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform var(--ease)}
+.side-panel-btn svg{width:22px;height:22px;fill:var(--main)}
+.side-panel-btn:hover{transform:translateY(-4px)}
+
+/* top-right small to-top button (kept simple) */
+.top-to-top{position:fixed;right:18px;top:14px;z-index:135}
+.top-to-top button{width:44px;height:44px;border-radius:10px;border:0;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,0.12);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.top-to-top svg{width:20px;height:20px;fill:var(--main)}
+
+/* hero */
+.hero{
+  background:
+    linear-gradient(rgba(128,0,32,0.58), rgba(0,0,0,0.45)),
+    url("https://i.pinimg.com/originals/b7/50/5e/b7505e89658ffb331cfc6117209a7307.jpg") center/cover no-repeat;
+  min-height:68vh;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:40px 20px;
+}
+.hero-inner{max-width:900px}
+.hero h1{font-size:3rem;margin:0 0 10px;text-shadow: 2px 2px 10px rgba(0,0,0,0.65)}
+.hero p{font-size:1.15rem;margin-bottom:18px;opacity:.95}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--accent);color:var(--main);box-shadow:0 8px 20px rgba(248,210,16,0.08);transition:transform var(--ease)}
+.btn-dark{background:var(--main);color:#fff}
+.btn:hover{transform:translateY(-4px)}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid rgba(0,0,0,0.03)}
+.section-title{color:var(--main);text-align:center;font-size:1.35rem;margin-bottom:18px;font-weight:700}
+
+/* video */
+.video-wrapper{text-align:center}
+.video-wrapper img{width:100%;max-width:900px;border-radius:12px;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+
+/* gallery - only first 4 images kept */
+.gallery-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:12px;
+  max-width:1200px;margin:0 auto;
+}
+.gallery-grid img{width:100%;height:170px;object-fit:cover;border-radius:10px;transition:transform .35s}
+.gallery-grid img:hover{transform:scale(1.03)}
+
+/* tours */
+.tours{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:1200px;margin:0 auto}
+.tour{
+  width:260px;background:var(--card);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,0.08);overflow:hidden;transition:transform .25s;
+}
+.tour img{width:100%;height:160px;object-fit:cover}
+.tour-body{padding:14px}
+.tour h3{margin:0;color:var(--main);font-size:1.05rem}
+.tour p{margin:8px 0;color:var(--muted);font-size:.95rem}
+.tour .price{font-weight:700;margin-top:8px}
+
+/* details */
+.details{max-width:1100px;margin:18px auto 0;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.04)}
+.details p{margin:8px 0;color:var(--muted)}
+
+/* booking - parallel with framed box */
+.booking-wrapper{max-width:1100px;margin:0 auto;display:flex;align-items:stretch;gap:18px;justify-content:center;padding:8px}
+.booking-box{display:flex;gap:18px;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 26px rgba(0,0,0,0.08);border:2px solid rgba(128,0,32,0.06);width:100%;align-items:center;justify-content:space-between}
+.booking-form{flex:1;min-width:260px}
+.booking-form h3{color:var(--main);margin-top:0}
+.booking-form .row{display:flex;gap:10px}
+.booking-form input, .booking-form select{width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid #ddd;font-size:1rem}
+.book-btn{background:var(--main-2);color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer;margin-top:12px;width:100%}
+.book-btn:hover{background:var(--main)}
+
+/* logo square */
+.logo-square{width:260px;min-width:220px;background:linear-gradient(180deg,var(--main),var(--main-2));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px;box-shadow:0 10px 30px rgba(128,0,32,0.12);border:4px solid rgba(255,255,255,0.06)}
+.logo-square span{font-size:2.6rem;margin-top:8px}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1200px;margin:0 auto}
+.member{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.06);text-align:center;padding-bottom:14px}
+.member img{width:100%;height:220px;object-fit:cover}
+.member h4{color:var(--main);margin:12px 0 6px}
+.member p{margin:0 12px 12px;color:var(--muted)}
+/* Подняли фото Камилы, чтобы было видно лицо */
+.member.kamila img{object-position:center 60%}
+
+/* founders */
+.founders{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.founder{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+.founder h3{color:var(--main);margin-bottom:8px}
+.founder p{color:var(--muted);line-height:1.6}
+
+/* reviews */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1200px;margin:0 auto}
+.review-card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+.review-card p{font-style:italic;color:#333}
+.review-meta{display:flex;justify-content:space-between;margin-top:10px;font-size:.9rem;color:var(--muted)}
+.add-box{display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05);max-width:520px;margin:16px auto}
+.add-box input,.add-box textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:1rem}
+.add-box button{background:var(--main);color:#fff;padding:10px 12px;border-radius:8px;border:0;cursor:pointer}
+
+/* faq/blog/partners/map/footer */
+.faq{max-width:900px;margin:0 auto}
+.faq-item{background:var(--card);padding:12px;border-radius:10px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,0.04)}
+.faq-item summary{font-weight:700;cursor:pointer}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1200px;margin:0 auto}
+.blog-card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+.map-wrap{max-width:1100px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+iframe.map{width:100%;height:380px;border:0}
+footer{background:linear-gradient(90deg,var(--main),var(--main-2));color:#fff;padding:28px 0;text-align:center}
+
+/* bottom-right mobile button */
+.side-panel{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:130}
+.side-btn{width:52px;height:52px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,0.12);cursor:pointer;border:0}
+.side-btn svg{width:26px;height:26px;display:block;fill:var(--main)}
+.side-btn:active{transform:scale(.98)}
+
+/* themes */
+.dark{--bg:#0b0b0b;--card:#0f0f10;--text:#f4f4f5;--muted:#bfbfbf}
+.high-contrast{--bg:#000;--card:#000;--text:#fff;--muted:#ddd;font-size:1.12rem}
+
+/* responsive */
+@media (max-width:1200px){.gallery-grid{grid-template-columns:repeat(3,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}.founders{grid-template-columns:1fr}.reviews-grid{grid-template-columns:repeat(2,1fr)}.blog-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:1fr}
+  .tours{justify-content:flex-start;padding-left:12px}
+  .hero h1{font-size:2rem}
+  .hero p{font-size:.95rem}
+  .header-inner{gap:8px}
+  .booking-box{flex-direction:column;align-items:stretch}
+  .logo-square{width:100%;min-width:0}
+  .side-fixed-panel{right:8px;top:auto;bottom:78px;transform:none}
+  .top-to-top{right:8px;top:8px}
+}
+@media (min-width:1400px){.container{max-width:1400px}}
+</style>
+</head>
+
+<body>
+
+<header role="banner" aria-label="Верх сайта">
+  <div class="container header-inner">
+    <div class="logo">Asia <span>Airlines</span></div>
+    <div class="header-actions" aria-hidden="true">
+      <!-- В шапке — только иконки соцсетей -->
+      <a href="#" aria-label="Instagram" title="Instagram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111423.png" alt="Instagram"></a>
+      <a href="#" aria-label="VK" title="VK"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111406.png" alt="VK"></a>
+      <a href="#" aria-label="Telegram" title="Telegram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+      <a href="#" aria-label="WhatsApp" title="WhatsApp"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+    </div>
+  </div>
+</header>
+
+<!-- Side fixed panel for theme & contrast (right center) -->
+<div class="side-fixed-panel" aria-label="Панель режимов">
+  <button class="side-panel-btn" id="sideThemeBtn" title="Тёмная / светлая тема" aria-label="Переключить тему">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18 9 9 0 0 0 0-18zm1 2v14a7 7 0 0 1 0-14z"/></svg>
+  </button>
+  <button class="side-panel-btn" id="sideContrastBtn" title="Режим для слабовидящих" aria-label="Контрастный режим">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM4 12a8 8 0 0116 0H4z"/></svg>
+  </button>
+</div>
+
+<!-- Small to-top button in the top-right corner -->
+<div class="top-to-top" aria-hidden="false">
+  <button id="toTopBtn" title="Наверх" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+  </button>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero" role="region" aria-label="Приветственная секция">
+  <div class="hero-inner">
+    <h1>Asia Airlines</h1>
+    <p>Путешествия, которые вдохновляют. Комфортные перелёты, надёжные туры и уникальные маршруты по Азии и миру.</p>
+
+    <div class="cta-row" role="group" aria-label="Основные действия">
+      <a href="#booking" class="btn" aria-label="Забронировать билет">✈️ Забронировать билет</a>
+      <a href="#tours" class="btn btn-dark" aria-label="Посмотреть горячие туры">🔥 Горячие туры</a>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+      <div class="badge" style="background:rgba(255,255,255,0.08);color:#fff;padding:8px 12px;border-radius:20px;font-weight:600">Гарантия лучшей цены</div>
+      <div class="badge" style="background:rgba(255,255,255,0.08);color:#fff;padding:8px 12px;border-radius:20px;font-weight:600">Поддержка 24/7</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video-section" role="region" aria-label="Видео о путешествиях">
+  <div class="container">
+    <h2 class="section-title">Наслаждайтесь атмосферой путешествий</h2>
+    <div class="video-wrapper">
+      <img src="https://us.v-cdn.net/5021879/uploads/editor/ir/5uapco8xomd0.gif" alt="Атмосфера путешествий — анимация">
+    </div>
+
+    <div class="details">
+      <h3>Почему клиенты выбирают нас</h3>
+      <p>Asia Airlines — это сочетание комфортного сервиса, прозрачных цен и индивидуального подхода. Мы предлагаем удобные стыковки, проверенные отели, гибкие условия обмена и возврата билетов, а также поддержку на всех этапах путешествия.</p>
+      <p>Наши менеджеры подберут лучший маршрут и помогут оформить визу и страховку при необходимости.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY (only first 4 photos) -->
+<section id="gallery" role="region" aria-label="Фотогалерея">
+  <div class="container">
+    <h2 class="section-title">Фотогалерея</h2>
+
+    <div class="gallery-grid" role="list">
+      <img role="listitem" src="https://i.pinimg.com/736x/46/db/d7/46dbd7f9c2717ac0d3a2881dbbba63cf.jpg" alt="Фото 1 — авиация">
+      <img role="listitem" src="https://kakogo-chisla.ru/wp-content/uploads/2022/04/Pochemu-vazhen-Mezhdunarodnyj-den-grazhdanskoj-aviatsii-2048x1152.jpg" alt="Фото 2 — аэропорт">
+      <img role="listitem" src="https://avatars.mds.yandex.net/i?id=282095a10a0d5afc83bf09081061ae9f_l-5209846-images-thumbs&n=13" alt="Фото 3 — самолет">
+      <img role="listitem" src="https://avatars.mds.yandex.net/i?id=db6dfabfbab4867305a97bdc53860a92_l-6950859-images-thumbs&n=13" alt="Фото 4 — виды">
+    </div>
+
+    <p style="text-align:center;margin-top:14px;color:var(--muted)">Оставлены только уникальные фотографии — без повторов.</p>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section id="tours" role="region" aria-label="Горячие туры">
+  <div class="container">
+    <h2 class="section-title">Горячие туры</h2>
+
+    <div class="tours" role="list">
+      <article class="tour" role="listitem" aria-label="Тур: Сеул">
+        <img src="https://avatars.mds.yandex.net/i?id=4964d506d31c241efd392c895d5e1828_l-9245471-images-thumbs&n=13" alt="Тур в Сеул">
+        <div class="tour-body">
+          <h3>Сеул — 7 дней</h3>
+          <p>Культурный центр Кореи: музеи, улицы Инсадон и современные небоскрёбы.</p>
+          <div class="price">от 299 000 ₸</div>
+        </div>
+      </article>
+
+      <article class="tour" role="listitem" aria-label="Тур: Бангкок">
+        <img src="https://avatars.mds.yandex.net/i?id=0d4756581f229f5825ba4040cae80287_l-4402845-images-thumbs&n=13" alt="Тур в Бангкок">
+        <div class="tour-body">
+          <h3>Бангкок — 6 дней</h3>
+          <p>Экзотика, храмы, уличная еда и плавучие рынки.</p>
+          <div class="price">от 269 000 ₸</div>
+        </div>
+      </article>
+
+      <article class="tour" role="listitem" aria-label="Тур: Япония">
+        <img src="https://cdn.culture.ru/images/16445445-ffab-500b-852d-561f37f40877" alt="Тур в Японию">
+        <div class="tour-body">
+          <h3>Япония — 10 дней</h3>
+          <p>Токио, Киото, храмы и современные технологии.</p>
+          <div class="price">от 599 000 ₸</div>
+        </div>
+      </article>
+
+      <article class="tour" role="listitem" aria-label="Тур: Тайланд">
+        <img src="https://i.pinimg.com/736x/56/4f/2d/564f2db1fd6f7b4a00d2130a002ed1e5.jpg" alt="Тур в Тайланд">
+        <div class="tour-body">
+          <h3>Тайланд — 8 дней</h3>
+          <p>Райские пляжи, SPA, острова и морские прогулки.</p>
+          <div class="price">от 349 000 ₸</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="details">
+      <h3>Детали горячих туров</h3>
+      <p>Горячие туры формируются по принципу лучших комбинаций перелёт+отель+трансфер. Цены динамичные — уточняйте перед бронированием.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" role="region" aria-label="Бронирование билета">
+  <div class="container">
+    <h2 class="section-title">Бронирование билета</h2>
+
+    <div class="booking-wrapper">
+      <div class="booking-box" role="group" aria-label="Бокс бронирования">
+        <form class="booking-form" id="bookingForm" onsubmit="return false" aria-label="Форма бронирования">
+          <h3>Заполните форму</h3>
+
+          <div class="row">
+            <input id="name" type="text" placeholder="Имя" required aria-required="true">
+            <input id="email" type="email" placeholder="Email" required aria-required="true">
+          </div>
+
+          <div style="margin-top:10px;">
+            <select id="direction" aria-label="Выберите направление" required>
+              <option value="">Выберите направление</option>
+              <option>Сеул</option><option>Бангкок</option><option>Япония</option><option>Тайланд</option>
+            </select>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:10px;">
+            <input id="date" type="date" aria-label="Дата поездки">
+            <input id="seats" type="number" min="1" placeholder="Кол-во пассажиров" aria-label="Количество пассажиров" style="width:140px">
+          </div>
+
+          <button id="bookNow" class="book-btn" aria-label="Забронировать">✈️ Забронировать</button>
+          <p id="bookingMsg" style="margin-top:12px;color:var(--muted);font-size:.95rem"></p>
+        </form>
+
+        <div class="logo-square" aria-hidden="true">
+          <div style="font-weight:700;font-size:1.1rem">Asia</div>
+          <span>Airlines ✈️</span>
+          <div style="font-size:.85rem;margin-top:8px;color:rgba(255,255,255,0.9)">Комфорт. Доверие. Путешествия</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1100px;margin:18px auto;color:var(--muted)">
+      <h3>Условия бронирования</h3>
+      <ul style="margin-left:18px;color:var(--muted)">
+        <li>Бронирование подтверждается после платежа.</li>
+        <li>Бесплатная отмена в течение 24 часов (если применимо к тарифу).</li>
+        <li>Поддержка 24/7 — мы поможем с изменениями в маршруте.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" role="region" aria-label="Наша команда">
+  <div class="container">
+    <h2 class="section-title">Наша команда</h2>
+
+    <div class="team-grid" role="list">
+      <div class="member" role="listitem" aria-label="Нургуль — Менеджер по клиентам">
+        <img src="https://kubnews.ru/upload/resize_cache/iblock/882/1200_800_2/6rk29dt7951asmo82ifjzhdsapswjw80.jpg" alt="Нургуль — менеджер">
+        <h4>Нургуль</h4>
+        <p>Менеджер по клиентам — направляет запросы, помогает с визой и решает организационные вопросы. Опыт работы с туристами: 6 лет.</p>
+      </div>
+
+      <div class="member" role="listitem" aria-label="Алина — Руководитель отдела продаж">
+        <img src="https://avatars.mds.yandex.net/get-shedevrum/12370558/0000aa7232d411eea5441282c0ba7723/orig" alt="Алина — руководитель отдела продаж">
+        <h4>Алина</h4>
+        <p>Руководитель отдела продаж — формирует выгодные турпакеты и следит за качеством предложений.</p>
+      </div>
+
+      <div class="member" role="listitem" aria-label="Али — Главный пилот">
+        <img src="https://i2.wp.com/assets.paramountbusinessjets.com/media/uploaded-files/Pilot-salary-04.jpg" alt="Али — главный пилот">
+        <h4>Али</h4>
+        <p>Главный пилот — отвечает за безопасность перелётов и обучение экипажа.</p>
+      </div>
+
+      <div class="member kamila" role="listitem" aria-label="Камила — Директор компании">
+        <!-- Фото Камилы: object-position поднят, чтобы видеть лицо -->
+        <img src="https://i.pinimg.com/736x/29/68/00/296800cff9e22e38124f0b4749ac209e.jpg" alt="Камила — директор">
+        <h4>Камила</h4>
+        <p>Директор компании — стратег и лидер компании. Вдохновляет команду и движет развитие бренда.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;max-width:1100px;margin-left:auto;margin-right:auto;color:var(--muted)">
+      <p>Наша команда — профессионалы в авиации и туризме, которые помогут вам на каждом этапе путешествия.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section id="founders" role="region" aria-label="Основатели и их биографии">
+  <div class="container">
+    <h2 class="section-title">Основатели</h2>
+
+    <div class="founders">
+      <article class="founder" aria-label="Камила — Биография">
+        <h3>Камила (1996) — Идейный лидер и сооснователь</h3>
+        <p><strong>Камила</strong> родилась с мечтой соединять людей и культуры. После окончания университета по направлению управления и туризма она начала работать менеджером в крупной авиакомпании. В 2019 году основала Asia Airlines с целью сделать путешествия доступными и комфортными для жителей региона. Под её руководством компания внедрила удобную онлайн-платформу и сервис поддержки 24/7.</p>
+        <p>Камила увлекается устойчивым туризмом и сотрудничает с локальными сообществами.</p>
+      </article>
+
+      <article class="founder" aria-label="Дулат — Биография">
+        <h3>Дулат (1995) — Технологический сооснователь</h3>
+        <p><strong>Дулат</strong> — инженер по образованию и технический директор компании. Он отвечает за разработку систем бронирования и интеграцию с партнёрами. До основания Asia Airlines Дулат работал над проектами логистики и автоматизации.</p>
+        <p>Дулат любит кодить и экспериментировать с новыми веб-технологиями.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" role="region" aria-label="Отзывы клиентов">
+  <div class="container">
+    <h2 class="section-title">Отзывы наших клиентов (живые)</h2>
+
+    <div class="reviews-grid" id="reviewList" role="list">
+      <div class="review-card" role="listitem">
+        <p>"Полёт прошёл отлично, сервис на высшем уровне! Спасибо за организацию тура в Японию."</p>
+        <div class="review-meta"><span>— Анна</span><span class="time">2 дня назад</span></div>
+      </div>
+
+      <div class="review-card" role="listitem">
+        <p>"Покупали билеты в Бангкок — всё оперативно и удобно. Рекомендую!"</p>
+        <div class="review-meta"><span>— Рустем</span><span class="time">5 дней назад</span></div>
+      </div>
+
+      <div class="review-card" role="listitem">
+        <p>"Asia Airlines — теперь мой выбор №1. Отличный персонал и условия."</p>
+        <div class="review-meta"><span>— Алия</span><span class="time">1 неделя назад</span></div>
+      </div>
+    </div>
+
+    <div class="add-box" aria-label="Добавить отзыв">
+      <input id="reviewName" type="text" placeholder="Ваше имя" aria-label="Ваше имя">
+      <textarea id="newReview" rows="3" placeholder="Ваш отзыв..." aria-label="Ваш отзыв"></textarea>
+      <button id="addReviewBtn">Добавить отзыв</button>
+      <p id="reviewMsg" style="color:var(--muted);font-size:.95rem;margin-top:8px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" role="region" aria-label="Вопросы и ответы">
+  <div class="container">
+    <h2 class="section-title">FAQ — Частые вопросы</h2>
+
+    <div class="faq" role="list">
+      <details class="faq-item" role="listitem">
+        <summary>Как вернуть билет?</summary>
+        <p>Возможность возврата зависит от тарифа. Как правило — в течение 24 часов возможна бесплатная отмена. Для точной информации свяжитесь с менеджером.</p>
+      </details>
+
+      <details class="faq-item" role="listitem">
+        <summary>Нужна ли виза?</summary>
+        <p>Требования по визе зависят от маршрута и гражданства пассажира. Мы поможем оформить визу при необходимости.</p>
+      </details>
+
+      <details class="faq-item" role="listitem">
+        <summary>Можно ли изменить дату полёта?</summary>
+        <p>Да, изменения возможны с учётом условий тарифа. Существуют гибкие тарифы с минимальной комиссией.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" role="region" aria-label="Блог и полезные статьи">
+  <div class="container">
+    <h2 class="section-title">Полезные статьи и гиды</h2>
+
+    <div class="blog-grid" role="list">
+      <article class="blog-card" role="listitem">
+        <h4>Как подготовиться к первому перелёту</h4>
+        <p style="color:var(--muted)">Советы по упаковке, выбору места и преодолению тревоги в самолёте.</p>
+      </article>
+
+      <article class="blog-card" role="listitem">
+        <h4>Лучшие маршруты для отдыха в Азии</h4>
+        <p style="color:var(--muted)">Топ-10 направлений и сезонные рекомендации.</p>
+      </article>
+
+      <article class="blog-card" role="listitem">
+        <h4>Как экономить при бронировании туров</h4>
+        <p style="color:var(--muted)">Хитрости поиска выгодных предложений и гибкие даты.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS (1 отель, 1 инвестор, 1 авиакомпания) -->
+<section id="partners" role="region" aria-label="Партнёры и сертификаты">
+  <div class="container">
+    <h2 class="section-title">Наши партнёры</h2>
+    <p style="text-align:center;color:var(--muted)">Мы сотрудничаем с проверенными партнёрами по всему миру.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+      <div style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.05)">Отель «Оазис Вилладж»</div>
+      <div style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.05)">Инвестор Aurora Capital</div>
+      <div style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.05)">Авиакомпания SkyLink Air</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" role="region" aria-label="Контакты и карта">
+  <div class="container">
+    <h2 class="section-title">Наш офис</h2>
+    <div class="map-wrap">
+      <iframe class="map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2243.976656454073!2d71.42781787719715!3d51.12843337173098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4245812c4d28dc37%3A0x4f3caa1ab52b3c0a!2z0YPQuy4g0J3QtdC_0YDQsNC90LjRjywgMTIsINCi0LDRgNGF0L7QtNC90YHQutCwLCDQmtC40LXQsiwgMDIwMDAw!5e0!3m2!1sru!2skz!4v1696666666666"
+        allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;align-items:flex-start">
+      <div style="flex:1;min-width:260px">
+        <h4>Адрес</h4>
+        <p style="color:var(--muted)">г. Алматы, ул. Примерная, 12</p>
+        <h4>Телефон</h4>
+        <p style="color:var(--muted)">+7 (700) 000-00-00</p>
+        <h4>Email</h4>
+        <p style="color:var(--muted)">info@asia-airlines.kz</p>
+      </div>
+
+      <div style="flex:1;min-width:260px">
+        <h4>График работы</h4>
+        <p style="color:var(--muted)">Пн–Вс: 09:00 — 21:00 (поддержка 24/7 онлайн)</p>
+        <h4>Подписка</h4>
+        <p style="color:var(--muted)">Подпишись на новости и получай промокоды и ранний доступ к акциям.</p>
+        <form id="subscribeForm" style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="subscribeEmail" type="email" placeholder="Email для подписки" style="padding:10px;border-radius:8px;border:1px solid #ddd" aria-label="Email для подписки">
+          <button type="submit" style="background:var(--main);color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">Подписаться</button>
+        </form>
+        <p id="subscribeMsg" style="color:var(--muted);margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <p>© 2025 Asia Airlines | Все права защищены</p>
+    <p style="color:rgba(255,255,255,0.85);margin-top:6px">Разработка и поддержка — внутренняя команда Asia Airlines</p>
+  </div>
+</footer>
+
+<!-- bottom-right: mobile view button only -->
+<div class="side-panel" aria-hidden="false" aria-label="Панель мобильного вида">
+  <button class="side-btn" id="mobileViewBtn" data-tip="Мобильный вид" title="Мобильный вид" aria-label="Переключить мобильный вид">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+  </button>
+</div>
+
+<script>
+/* safe escape */
+function esc(s){ return String(s).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
+
+/* Booking */
+const bookNow = document.getElementById('bookNow');
+if(bookNow){
+  bookNow.addEventListener('click', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const dir = document.getElementById('direction').value;
+    const msg = document.getElementById('bookingMsg');
+    if(!name || !email || !dir){
+      msg.textContent = 'Пожалуйста, заполните имя, email и направление';
+      msg.style.color = 'crimson';
+      return;
+    }
+    msg.style.color = 'green';
+    msg.textContent = 'Заявка принята! Наш менеджер свяжется с вами в ближайшее время.';
+    setTimeout(()=>{ document.getElementById('name').value=''; document.getElementById('email').value=''; document.getElementById('direction').value=''; document.getElementById('date').value=''; document.getElementById('seats').value=''; }, 2000);
+  });
+}
+
+/* Reviews */
+const reviewList = document.getElementById('reviewList');
+const addBtn = document.getElementById('addReviewBtn');
+if(addBtn){
+  addBtn.addEventListener('click', function(){
+    const name = document.getElementById('reviewName').value.trim();
+    const text = document.getElementById('newReview').value.trim();
+    const msg = document.getElementById('reviewMsg');
+    if(!name || !text){
+      msg.style.color='crimson'; msg.textContent='Введите имя и текст отзыва';
+      return;
+    }
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    const pretty = 'только что';
+    card.innerHTML = <p>"${esc(text)}"</p><div class="review-meta"><span>— ${esc(name)}</span><span class="time">${pretty}</span></div>;
+    reviewList.insertBefore(card, reviewList.firstChild);
+    document.getElementById('reviewName').value=''; document.getElementById('newReview').value='';
+    msg.style.color='green'; msg.textContent='Спасибо! Ваш отзыв добавлен.';
+    setTimeout(()=>{ msg.textContent=''; }, 3000);
+  });
+}
+
+/* Subscribe */
+const subscribeForm = document.getElementById('subscribeForm');
+if(subscribeForm){
+  subscribeForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('subscribeEmail').value.trim();
+    const msg = document.getElementById('subscribeMsg');
+    if(!email.includes('@')){ msg.style.color='crimson'; msg.textContent='Введите корректный email'; return; }
+    msg.style.color='green'; msg.textContent='Спасибо! Вы подписаны на новости.';
+    document.getElementById('subscribeEmail').value='';
+    setTimeout(()=>{ msg.textContent=''; },3000);
+  });
+}
+
+/* Theme / Contrast (side panel) */
+const sideThemeBtn = document.getElementById('sideThemeBtn');
+const sideContrastBtn = document.getElementById('sideContrastBtn');
+
+function toggleDark(){
+  document.documentElement.classList.toggle('dark');
+  if(document.documentElement.classList.contains('dark')) localStorage.setItem('theme','dark'); else localStorage.removeItem('theme');
+}
+function toggleContrast(){
+  document.documentElement.classList.toggle('high-contrast');
+  if(document.documentElement.classList.contains('high-contrast')) localStorage.setItem('contrast','on'); else localStorage.removeItem('contrast');
+}
+
+if(sideThemeBtn) sideThemeBtn.addEventListener('click', toggleDark);
+if(sideContrastBtn) sideContrastBtn.addEventListener('click', toggleContrast);
+
+/* To top */
+const toTopBtn = document.getElementById('toTopBtn');
+if(toTopBtn){
+  toTopBtn.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+}
+
+/* Mobile view toggle */
+const mobileViewBtn = document.getElementById('mobileViewBtn');
+if(mobileViewBtn){
+  let mobileMode=false;
+  mobileViewBtn.addEventListener('click', ()=> {
+    mobileMode = !mobileMode;
+    if(mobileMode){
+      document.documentElement.style.fontSize='14px';
+      mobileViewBtn.title='Выход из мобильного вида';
+      document.body.style.paddingRight = '4px';
+    } else {
+      document.documentElement.style.fontSize='';
+      mobileViewBtn.title='Мобильный вид';
+      document.body.style.paddingRight = '';
+    }
+  });
+}
+
+/* restore last settings */
+if(localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+if(localStorage.getItem('contrast') === 'on') document.documentElement.classList.add('high-contrast');
+
+/* Intersection animations */
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity=1;
+      entry.target.style.transform='none';
+    }
+  });
+},{threshold:0.06});
+document.querySelectorAll('section').forEach(s=>{
+  s.style.opacity=0;
+  s.style.transform='translateY(18px)';
+  s.style.transition='opacity .6s ease, transform .6s ease';
+  obs.observe(s);
+});
+
+/* keyboard shortcuts */
+document.addEventListener('keydown', function(e){
+  if(e.ctrlKey && e.key.toLowerCase() === 'd'){ toggleDark(); }
+  if(e.ctrlKey && e.key.toLowerCase() === 'h'){ toggleContrast(); }
+  if(e.ctrlKey && e.key.toLowerCase() === 'm' && mobileViewBtn){ mobileViewBtn.click(); }
+});
+</script>
+
+</body>
+</html>
